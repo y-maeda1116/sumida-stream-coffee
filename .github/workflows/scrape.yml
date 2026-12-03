@@ -24,6 +24,7 @@ jobs:
       - name: Run scrape
         id: scrape
         run: |
+          set -o pipefail
           npm run scrape 2>&1 | tee scrape-log.txt
           echo "scrape_exit=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT
 
@@ -31,6 +32,7 @@ jobs:
         id: convert
         if: success()
         run: |
+          set -o pipefail
           npm run convert 2>&1 | tee convert-log.txt
           echo "convert_exit=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT
 

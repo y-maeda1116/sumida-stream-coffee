@@ -5,10 +5,11 @@
  * 使い方: npm run scrape
  */
 
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RawShop } from "../src/types/shop";
+import { checkScrapeResult } from "./scrape-guard";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = resolve(__dirname, "..", "data", "raw_shops.json");
@@ -21,6 +22,16 @@ const AREA_URLS = [
 
 const SLEEP_MS = 3000;
 const MAX_PAGES_PER_AREA = 3;
+
+function readPreviousCount(): number {
+  if (!existsSync(OUTPUT_PATH)) return 0;
+  try {
+    const data: unknown = JSON.parse(readFileSync(OUTPUT_PATH, "utf-8"));
+    return Array.isArray(data) ? data.length : 0;
+  } catch {
+    return 0;
+  }
+}
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -264,6 +275,12 @@ async function main(): Promise<void> {
     }
 
     await sleep(SLEEP_MS);
+  }
+
+  const check = checkScrapeResult(shops.length, readPreviousCount());
+  if (!check.ok) {
+    console.error(`\nFatal: ${check.reason}。既存の ${OUTPUT_PATH} は上書きしません`);
+    process.exit(1);
   }
 
   writeFileSync(OUTPUT_PATH, JSON.stringify(shops, null, 2), "utf-8");
