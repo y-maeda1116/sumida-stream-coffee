@@ -1,8 +1,10 @@
 name: Daily Scrape
 
+# 定期実行は一時停止中 (2026-12-11)。
+# 2026-12-05 以降、食べログが GitHub Actions の実行環境からのアクセスを 403 で拒否するため、
+# 毎日失敗していた (同じリクエストを手元から送ると 200 が返る)。
+# データの取得元を API に切り替える検討は issue で管理する。手動実行 (workflow_dispatch) は残す。
 on:
-  schedule:
-    - cron: "30 19 * * *" # UTC 19:30 = JST 04:30
   workflow_dispatch:
 
 permissions:

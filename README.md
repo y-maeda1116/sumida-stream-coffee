@@ -2,7 +2,7 @@
 
 浅草・浅草(TX)・蔵前・本所吾妻橋・浅草橋・田原町・両国・押上・入谷・三ノ輪エリアのコーヒーショップマップ。
 
-食べログから毎日自動で店舗データを収集し、地図とリストで絞り込み・閲覧できるSPA。
+食べログから収集した店舗データを、地図とリストで絞り込み・閲覧できるSPA。
 
 <https://y-maeda1116.github.io/sumida-stream-coffee/>
 
@@ -28,7 +28,7 @@
 食べログ → scrape → raw_shops.json → convert → shops.json → GitHub Pages
 ```
 
-- **スクレイピング**: 毎日 JST 04:30 に GitHub Actions で自動実行
+- **スクレイピング**: GitHub Actions の `Daily Scrape` を手動実行（定期実行は一時停止中。食べログが GitHub Actions からのアクセスを 403 で拒否するため）
 - **変換**: 駅マッチング + 座標ベース最寄り駅フォールバック + 徒歩分数算出 + 自家焙煎判定
 - **デプロイ**: `shops.json` またはソースコードの変更を検知して自動デプロイ
 
