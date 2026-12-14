@@ -31,3 +31,5 @@ coverage/
 
 # Vitest output (attachments/reports, default location since v5)
 .vitest/
+test-results/
+playwright-report/
