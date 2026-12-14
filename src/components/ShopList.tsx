@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { For } from "solid-js";
+import { For, createEffect } from "solid-js";
 import type { Shop, StationName } from "../types/shop";
 import { ShopCard } from "./ShopCard";
 import styles from "./ShopList.module.css";
@@ -12,6 +12,14 @@ interface ShopListProps {
 
 export const ShopList: Component<ShopListProps> = (props) => {
   let listRef!: HTMLDivElement;
+  // 店 ID ごとのカード要素。地図で店を選んだときに、そのカードまでスクロールする
+  const cardEls = new Map<string, HTMLElement>();
+
+  createEffect(() => {
+    const id = props.selectedShopId;
+    if (!id) return;
+    cardEls.get(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   return (
     <div ref={listRef} class={styles.list}>
@@ -22,6 +30,7 @@ export const ShopList: Component<ShopListProps> = (props) => {
             selectedStation={props.selectedStation}
             highlighted={shop.id === props.selectedShopId}
             onMount={(el: HTMLElement) => {
+              cardEls.set(shop.id, el);
               if (shop.id === props.selectedShopId) {
                 el.scrollIntoView({ behavior: "smooth", block: "center" });
               }
