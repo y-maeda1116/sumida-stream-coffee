@@ -18,7 +18,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "scrape": "npx tsx scripts/scrape-tabelog.ts",
     "convert": "npx tsx scripts/convert-shops.ts",
-    "prepare": "husky"
+    "prepare": "husky",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
@@ -26,6 +27,7 @@
     "zod": "^4.4.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/leaflet": "^1.9.17",
     "@types/node": "^25.6.0",
