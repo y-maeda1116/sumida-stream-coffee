@@ -8,6 +8,12 @@ export default [
     ignores: ['dist/', 'node_modules/'],
   },
   {
+    // Solid は `let el; <div ref={el} />` の ref をコンパイラが代入するため、ESLint 10 の
+    // no-unassigned-vars が誤検知する。
+    files: ['src/**/*.tsx'],
+    rules: { 'no-unassigned-vars': 'off' },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {
