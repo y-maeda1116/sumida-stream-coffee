@@ -26,7 +26,7 @@ function expected(station: string | null, flags: Flags = {}): Shop[] {
 }
 
 const cards = (page: Page) =>
-  page.locator("a[href^='https://tabelog.com/']").filter({ has: page.locator("h3") });
+  page.locator("a[href^='https://tabelog.com/']").filter({ has: page.locator("h2") });
 const shopCount = (page: Page) => page.getByText(/^\d+件$/);
 const stationButton = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).first();
@@ -50,7 +50,7 @@ test("駅を選ぶと、その駅の店だけが徒歩分数の短い順に出�
     await stationButton(page, station).click();
     const want = expected(station);
     await expect(shopCount(page)).toHaveText(`${want.length}件`);
-    await expect(cards(page).locator("h3")).toHaveText(want.map((s) => s.name));
+    await expect(cards(page).locator("h2")).toHaveText(want.map((s) => s.name));
     // 徒歩分数は選んだ駅のぶんだけ出る
     const first = want[0]!;
     const walk = first.stations.find((x) => x.station === station)!.exitElevatorWalkMin;
@@ -69,7 +69,7 @@ test("Wi-Fi・電源のフィルタで絞り込み、クリアで戻る", async 
 
   await stationButton(page, "浅草").click();
   const want = expected("浅草", { hasWifi: true, hasPower: true });
-  await expect(cards(page).locator("h3")).toHaveText(want.map((s) => s.name));
+  await expect(cards(page).locator("h2")).toHaveText(want.map((s) => s.name));
 
   await page.getByRole("button", { name: "クリア" }).click();
   await expect(page.getByRole("button", { name: "クリア" })).toHaveCount(0);
@@ -104,7 +104,7 @@ test("マーカーを押すと、ポップアップが出て、リストの店�
   );
 
   const card = cards(page)
-    .filter({ has: page.locator("h3", { hasText: target.name }) })
+    .filter({ has: page.locator("h2", { hasText: target.name }) })
     .first();
   await expect(card).toHaveClass(/highlighted/);
   await expect(card).toBeInViewport();

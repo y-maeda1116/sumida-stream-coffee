@@ -3,10 +3,20 @@ import { onSettled, onCleanup, createEffect } from "solid-js";
 import L from "leaflet";
 import type { Shop, StationName } from "../types/shop";
 import { buildPopupHtml } from "../utils/popup";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import styles from "./ShopMap.module.css";
 
 const CENTER: [number, number] = [35.7005, 139.792];
 const DEFAULT_ZOOM = 14;
+
+// Vite がアイコンのファイル名にハッシュを付けるため、Leaflet の自動判定が外れて 404 になる。パスを明示する
+L.Icon.Default.mergeOptions({
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
+});
 
 interface ShopMapProps {
   shops: Shop[];
@@ -23,6 +33,7 @@ export const ShopMap: Component<ShopMapProps> = (props) => {
     map = L.map(mapContainer).setView(CENTER, DEFAULT_ZOOM);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      detectRetina: true, // 高解像度ディスプレイでは 1 つ上のズームのタイルを取得して鮮明にする
       attribution: "&copy; OpenStreetMap contributors",
     }).addTo(map);
 
