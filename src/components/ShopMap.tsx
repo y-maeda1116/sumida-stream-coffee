@@ -5,7 +5,8 @@ import type { Shop, StationName } from "../types/shop";
 import { buildPopupHtml } from "../utils/popup";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
+// 影は 41x41 の原画しかなく、高解像度画面で拡大されるため 2 倍に引き伸ばした画像を使う（表示サイズは変わらない）
+import markerShadow from "../assets/marker-shadow-2x.png";
 import styles from "./ShopMap.module.css";
 
 const CENTER: [number, number] = [35.7005, 139.792];
@@ -16,6 +17,7 @@ L.Icon.Default.mergeOptions({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
   shadowUrl: markerShadow,
+  shadowSize: [41, 41],
 });
 
 interface ShopMapProps {
@@ -30,15 +32,16 @@ export const ShopMap: Component<ShopMapProps> = (props) => {
   let markers: L.LayerGroup;
 
   onSettled(() => {
-    map = L.map(mapContainer).setView(CENTER, DEFAULT_ZOOM);
+    map = L.map(mapContainer);
+
+    markers = L.layerGroup().addTo(map);
+    // 先に表示範囲を決めてからタイルを足す。逆だと中心・ズーム 14 のタイルを取ったあとにズームが変わり、読み込みが無駄になる
+    renderMarkers(props.shops);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       detectRetina: true, // 高解像度ディスプレイでは 1 つ上のズームのタイルを取得して鮮明にする
       attribution: "&copy; OpenStreetMap contributors",
     }).addTo(map);
-
-    markers = L.layerGroup().addTo(map);
-    renderMarkers(props.shops);
   });
 
   onCleanup(() => {
