@@ -32,7 +32,7 @@ export const ShopCard: Component<ShopCardProps> = (props) => {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <h3 class={styles.name}>{props.shop.name}</h3>
+      <h2 class={styles.name}>{props.shop.name}</h2>
       <p class={styles.address}>{props.shop.address}</p>
 
       <div class={styles.walkTimes}>

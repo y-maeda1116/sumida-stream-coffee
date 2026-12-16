@@ -46,7 +46,7 @@ export const App: Component = () => {
 
       <p class={styles.shopCount}>{filteredShops().length}件</p>
 
-      <div class={styles.main}>
+      <main class={styles.main}>
         <ShopMap
           shops={filteredShops()}
           selectedStation={selectedStation()}
@@ -57,7 +57,7 @@ export const App: Component = () => {
           selectedStation={selectedStation()}
           selectedShopId={selectedShopId()}
         />
-      </div>
+      </main>
     </div>
   );
 };
