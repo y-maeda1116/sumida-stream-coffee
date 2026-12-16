@@ -4,6 +4,7 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "types": ["node", "vite/client"],
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "resolveJsonModule": true,

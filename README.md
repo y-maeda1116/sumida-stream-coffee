@@ -11,7 +11,7 @@
 - SolidJS + Vite
 - Leaflet（地図）
 - CSS Modules
-- TypeScript
+- TypeScript 7（`@typescript/native`。eslint 系ツールが読む API は `@typescript/typescript6` で、公式の side-by-side 構成）
 - GitHub Pages（ホスティング）
 
 ## 機能
