@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { onMount, onCleanup, createEffect } from "solid-js";
+import { onSettled, onCleanup, createEffect } from "solid-js";
 import L from "leaflet";
 import type { Shop, StationName } from "../types/shop";
 import { buildPopupHtml } from "../utils/popup";
@@ -19,7 +19,7 @@ export const ShopMap: Component<ShopMapProps> = (props) => {
   let map: L.Map;
   let markers: L.LayerGroup;
 
-  onMount(() => {
+  onSettled(() => {
     map = L.map(mapContainer).setView(CENTER, DEFAULT_ZOOM);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -27,17 +27,18 @@ export const ShopMap: Component<ShopMapProps> = (props) => {
     }).addTo(map);
 
     markers = L.layerGroup().addTo(map);
+    renderMarkers(props.shops);
   });
 
   onCleanup(() => {
     if (map) map.remove();
   });
 
-  createEffect(() => {
+  const renderMarkers = (shops: Shop[]) => {
     if (!markers) return;
     markers.clearLayers();
 
-    props.shops.forEach((shop) => {
+    shops.forEach((shop) => {
       const marker = L.marker([shop.lat, shop.lng]).bindPopup(buildPopupHtml(shop));
 
       marker.on("click", () => {
@@ -47,13 +48,16 @@ export const ShopMap: Component<ShopMapProps> = (props) => {
       markers.addLayer(marker);
     });
 
-    if (props.shops.length > 0) {
-      const bounds = L.latLngBounds(props.shops.map((s) => [s.lat, s.lng]));
+    if (shops.length > 0) {
+      const bounds = L.latLngBounds(shops.map((s) => [s.lat, s.lng]));
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: DEFAULT_ZOOM });
     } else {
       map.setView(CENTER, DEFAULT_ZOOM);
     }
-  });
+  };
+
+  // 最初の effect が onSettled より先に走ることがあるため、地図の準備後にも描く
+  createEffect(() => props.shops, renderMarkers);
 
   return <div ref={mapContainer} class={styles.mapContainer} />;
 };
