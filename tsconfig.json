@@ -6,7 +6,7 @@
     "moduleResolution": "bundler",
     "types": ["node", "vite/client"],
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,

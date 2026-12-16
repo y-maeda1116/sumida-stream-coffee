@@ -1,4 +1,4 @@
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import "leaflet/dist/leaflet.css";
 import "./global.css";
 import { App } from "./App";

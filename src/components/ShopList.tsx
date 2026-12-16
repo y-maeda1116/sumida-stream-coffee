@@ -15,11 +15,13 @@ export const ShopList: Component<ShopListProps> = (props) => {
   // 店 ID ごとのカード要素。地図で店を選んだときに、そのカードまでスクロールする
   const cardEls = new Map<string, HTMLElement>();
 
-  createEffect(() => {
-    const id = props.selectedShopId;
-    if (!id) return;
-    cardEls.get(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
+  createEffect(
+    () => props.selectedShopId,
+    (id) => {
+      if (!id) return;
+      cardEls.get(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  );
 
   return (
     <div ref={listRef} class={styles.list}>
@@ -29,7 +31,7 @@ export const ShopList: Component<ShopListProps> = (props) => {
             shop={shop}
             selectedStation={props.selectedStation}
             highlighted={shop.id === props.selectedShopId}
-            onMount={(el: HTMLElement) => {
+            onReady={(el: HTMLElement) => {
               cardEls.set(shop.id, el);
               if (shop.id === props.selectedShopId) {
                 el.scrollIntoView({ behavior: "smooth", block: "center" });

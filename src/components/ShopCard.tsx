@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { onMount } from "solid-js";
+import { onSettled } from "solid-js";
 import type { Shop } from "../types/shop";
 import styles from "./ShopCard.module.css";
 
@@ -7,14 +7,14 @@ interface ShopCardProps {
   shop: Shop;
   selectedStation: string | null;
   highlighted?: boolean;
-  onMount?: (el: HTMLElement) => void;
+  onReady?: (el: HTMLElement) => void;
 }
 
 export const ShopCard: Component<ShopCardProps> = (props) => {
   let cardRef!: HTMLAnchorElement;
 
-  onMount(() => {
-    if (props.onMount) props.onMount(cardRef);
+  onSettled(() => {
+    if (props.onReady) props.onReady(cardRef);
   });
   const walkTime = () => {
     if (props.selectedStation) {
