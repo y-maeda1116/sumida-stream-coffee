@@ -5,7 +5,7 @@
 //     （駅の無い店の比較は Infinity - Infinity = NaN になるが、sort は 0 として扱い壊れない）
 //  3. 駅を選ばないときは、全店が残り、駅の中で最短の徒歩分の昇順
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { sortShops } from "../utils/sort";
 import { STATION_NAMES, type Shop, type StationName } from "../types/shop";
 
