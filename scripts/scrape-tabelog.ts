@@ -124,7 +124,7 @@ function extractAccessInfo(html: string): { station: string; accessText: string 
   if (!rowMatch) return { station: "", accessText: "" };
 
   const text = stripTags(rowMatch[1]).trim();
-  const stationMatch = text.match(/([^\s,\/]+?駅)/);
+  const stationMatch = text.match(/([^\s,/]+?駅)/);
   const station = stationMatch ? stationMatch[1] : "";
 
   return { station, accessText: text };

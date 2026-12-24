@@ -8,7 +8,7 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: ['dist/', 'node_modules/'],
+    ignores: ['dist/', 'node_modules/', 'test-results/', 'playwright-report/'],
   },
   {
     // Solid は `let el; <div ref={el} />` の ref をコンパイラが代入するため、ESLint 10 の
