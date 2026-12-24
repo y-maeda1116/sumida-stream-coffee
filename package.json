@@ -22,7 +22,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@solidjs/web": "^2.0.5",
+    "@solidjs/web": "^2.0.6",
     "leaflet": "^1.9.4",
     "solid-js": "^2.0.5",
     "zod": "^4.4.2"
