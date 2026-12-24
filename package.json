@@ -24,7 +24,7 @@
   "dependencies": {
     "@solidjs/web": "^2.0.5",
     "leaflet": "^1.9.4",
-    "solid-js": "^2.0.5",
+    "solid-js": "^2.0.6",
     "zod": "^4.4.2"
   },
   "devDependencies": {
