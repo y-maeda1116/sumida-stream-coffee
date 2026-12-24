@@ -1,7 +1,10 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
+// security-base の共通設定。直すときは security-base 側を直して写し直す
+import securityBase from './configs/eslint.config.base.mjs';
 
 export default [
+  ...securityBase,
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
